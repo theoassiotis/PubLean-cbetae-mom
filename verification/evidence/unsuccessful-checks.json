@@ -1,0 +1,26 @@
+[
+  {
+    "attempt": 1,
+    "exit_status": 1,
+    "result": "Sandbox image lacked the /run/user directory. Exit status 1.",
+    "raw_log_sha256": "d0920c77468241a50058db875bec2cb91c8cdba213c85416a87305ad4c11aedc"
+  },
+  {
+    "attempt": 2,
+    "exit_status": 1,
+    "result": "Shared definition module lacked ENNReal notation scope. Elaboration failed. Exit status 1.",
+    "raw_log_sha256": "21e343149fc64cbbea023486269444fd582195e21de01765e5d75560fc8a72ea"
+  },
+  {
+    "attempt": 3,
+    "exit_status": 1,
+    "result": "Challenge module needed public import visibility for exported statements. Elaboration failed. Exit status 1.",
+    "raw_log_sha256": "42d7f848fd2b3323001dc705d57929c08672fa97279dd1cfb19e6f35c81b9666"
+  },
+  {
+    "attempt": 4,
+    "exit_status": 1,
+    "result": "Comparator rejected a generated arithmetic witness in lemmas26_27. Exit status 1. The final signatures share named witnesses.",
+    "raw_log_sha256": "82712a2d17972125996607a3613ab1a10c5742ad4f3296b8d03c525b655a36d8"
+  }
+]

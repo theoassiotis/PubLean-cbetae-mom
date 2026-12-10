@@ -1,0 +1,28 @@
+{
+  "comparator": {
+    "original_sha256": "dbd11b8b3130c9edf86711b4f433d9cc55c58e9896f49fe2727fba16969e1cd1",
+    "copy_sha256": "f5d2e3e08c57c118d969133dcbf55f68a93bdf9a787b16ad694fe7997e7d63d5",
+    "treatment": "Removed the source revision and machine command paths; adjusted displayed package paths. All acceptance lines and final exit status retained."
+  },
+  "axioms": {
+    "original_sha256": "c18b9cd76ccf651726453358a80f9e7893585fd8c6a6801a09ea22e10c7c0412",
+    "copy_sha256": "c18b9cd76ccf651726453358a80f9e7893585fd8c6a6801a09ea22e10c7c0412",
+    "treatment": "Complete unedited copy."
+  },
+  "clean-build.txt": {
+    "original_sha256": "00d80e78fa2eb5ec83c95884691d45a0f1677f09469d68ca28c5f442ed47e190",
+    "copy_sha256": "7bfa67fff4d3560bff2e54675a62531353bd32891b888634514cf250a0664c84",
+    "treatment": "Added historical date header; original build outcomes retained."
+  },
+  "production-axioms.txt": {
+    "original_sha256": "12151fce650b93f66f270f2d7394ac0cca2697a6039c8bb12ea0be9e3f48a5c6",
+    "copy_sha256": "237a810026531f846a5bfadb4c61688d78505c3d0d526e63db02ee15c83c26ff",
+    "treatment": "Extracted the 1247 axiom reports; omitted checking commentary."
+  },
+  "kernel-replay.txt": {
+    "original_sha256": "64a873b8c707b259e2af19f16ef5788c8ecb7ec8407c5a2e5cec5eddda57a492",
+    "copy_sha256": "7994e195461e70179e3a6dfc2fe9875241dfd86fcff916af8a0d0b3c7dd5bf49",
+    "treatment": "Combined with kernel-replay-legacy.log; all serial statuses retained.",
+    "second_original_sha256": "1ff90a977259aa5b5e791255c87ff73dfc4cd78feafdf2303fe14dd35ec77882"
+  }
+}

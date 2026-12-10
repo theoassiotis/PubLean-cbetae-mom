@@ -1,0 +1,59 @@
+Lean (version 4.36.0-rc1, x86_64-unknown-linux-gnu, commit c9afcddf514a6772bd4d649f7cfc04eff0b9f15e, Release)
+bubblewrap 0.9.0
+mathlib 625d8914199bc567cca9b91f90e8e5afafa5ae51
+plausible c2d7840c65673533e15b499f25beecdc6227f7d8
+LeanSearchClient 9d39f9bb0c30aa2f6200808805ff16e6ce950890
+importGraph b3cc36c295aa5e3e3c0197b09a6556298e710447
+proofwidgets 17137fad38a2cc782ff00b323a13c3a991d085ab
+aesop cbdde3aa2665915fb286c48bcd4cdf885c629511
+Qq 6d26f8bb4b2bb78f929ad160feac508866821316
+batteries 4453b52d2468f4c346a8711d728c0742e7483c9b
+Cli 34d2efffcb6dc8d5f3537cf6a7f88bfaa999ec49
+comparator.json: 17 named theorems
+comparator-nanoda.json: 17 named theorems
+Resolving dependencies
+Building Challenge
+✔ [6278/6282] Built ComparatorDefinitions (1.7s)
+⚠ [6280/6282] Built Challenge (2.0s)
+warning: comparators/Challenge.lean:12:8: declaration uses `sorry`
+warning: comparators/Challenge.lean:20:8: declaration uses `sorry`
+warning: comparators/Challenge.lean:28:8: declaration uses `sorry`
+warning: comparators/Challenge.lean:35:8: declaration uses `sorry`
+warning: comparators/Challenge.lean:39:8: declaration uses `sorry`
+warning: comparators/Challenge.lean:42:8: declaration uses `sorry`
+warning: comparators/Challenge.lean:49:8: declaration uses `sorry`
+warning: comparators/Challenge.lean:54:8: declaration uses `sorry`
+warning: comparators/Challenge.lean:69:8: declaration uses `sorry`
+warning: comparators/Challenge.lean:74:8: declaration uses `sorry`
+warning: comparators/Challenge.lean:83:8: declaration uses `sorry`
+warning: comparators/Challenge.lean:89:8: declaration uses `sorry`
+warning: comparators/Challenge.lean:96:8: declaration uses `sorry`
+warning: comparators/Challenge.lean:104:8: declaration uses `sorry`
+warning: comparators/Challenge.lean:110:8: declaration uses `sorry`
+warning: comparators/Challenge.lean:123:8: declaration uses `sorry`
+warning: comparators/Challenge.lean:126:8: declaration uses `sorry`
+Build completed successfully (6282 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, CBetaEComparator.theorem11, CBetaEComparator.proposition12, CBetaEComparator.proposition13, CBetaEComparator.ensemble_mass_one, CBetaEComparator.beta_two_volume, CBetaEComparator.proposition23, CBetaEComparator.proposition24, CBetaEComparator.lemmas26_27, CBetaEComparator.proposition28, CBetaEComparator.lemma32_strict, CBetaEComparator.lemma32_bound, CBetaEComparator.corollary33_comparison, CBetaEComparator.corollary33_volume, CBetaEComparator.remark34, CBetaEComparator.lemma35, CBetaEComparator.lemma36, CBetaEComparator.lemma37, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+✔ [7120/7122] Built Solution (1.8s)
+Build completed successfully (7122 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, CBetaEComparator.theorem11, CBetaEComparator.proposition12, CBetaEComparator.proposition13, CBetaEComparator.ensemble_mass_one, CBetaEComparator.beta_two_volume, CBetaEComparator.proposition23, CBetaEComparator.proposition24, CBetaEComparator.lemmas26_27, CBetaEComparator.proposition28, CBetaEComparator.lemma32_strict, CBetaEComparator.lemma32_bound, CBetaEComparator.corollary33_comparison, CBetaEComparator.corollary33_volume, CBetaEComparator.remark34, CBetaEComparator.lemma35, CBetaEComparator.lemma36, CBetaEComparator.lemma37, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+✔ [6858/7140] Built CBetaE.DensityBoundaryConvention (3.1s)
+✔ [6875/7140] Built CBetaE.TwoStepJackBranching (2.0s)
+✔ [6890/7140] Built CBetaE.OrbitalBetaBase (3.2s)
+✔ [7124/7140] Built CBetaE.CompressedSamplingIntegral (3.4s)
+✔ [7126/7140] Built CBetaE.JackOneBoxPieri (1.5s)
+✔ [7128/7140] Built CBetaE.TwoVariableJackWeights (1.8s)
+✔ [7130/7140] Built CBetaE.TwoVariableJackSymmetry (1.5s)
+✔ [7132/7140] Built CBetaE.JackReflectionObstruction (2.4s)
+✔ [7134/7140] Built CBetaE.JackPieriEndpoints (1.6s)
+✔ [7136/7140] Built CBetaE.JackFirstSwap (1.6s)
+✔ [7138/7140] Built CBetaE (1.4s)
+Build completed successfully (7140 jobs).
+
+Verifier exit status: 0

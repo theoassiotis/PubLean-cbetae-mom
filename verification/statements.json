@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "statements": [
+    {
+      "declaration": "CBetaEComparator.theorem11",
+      "signature": "theorem theorem11 (k q : ℕ) (hk : 0 < k) (hq : 0 < q) (beta : ℝ) (hb : 0 < beta)\n    (h₂ : k = 2 → beta < 4 * (q : ℝ) ^ 2) (h₃ : 3 ≤ k → beta ≤ 2) :\n    Tendsto (fun N : ℕ =>\n      (N : ℝ) ^ (-(2 / beta * (k * q : ℕ) ^ 2 - (k - 1 : ℕ))) *\n        cbetaMoment N k q beta hb) atTop (𝓝 (leadingCoefficient k q beta hb).toReal) ∧\n      0 < leadingCoefficient k q beta hb ∧ leadingCoefficient k q beta hb < ⊤",
+      "signature_token_sha256": "67929cede25460e6af1038084d5d1f2e3ef0eb89270ab49aed648653e9dc4601",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "CBetaEComparator.proposition12",
+      "signature": "theorem proposition12 (k q : ℕ) (hk : 0 < k) (hq : 0 < q) (beta : ℝ)\n    (hbeta : beta ∈ admissible k q) :\n    Tendsto (fun N : ℕ =>\n      (N : ℝ) ^ (-(2 / beta * (k * q : ℕ) ^ 2 - (k - 1 : ℕ))) *\n        cbetaMoment N k q beta hbeta.choose)\n      atTop (𝓝 (leadingCoefficient k q beta hbeta.choose).toReal)",
+      "signature_token_sha256": "48e710a724c6b28f1735f729b053d78e827794355c296af58e0917d6c3475d93",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "CBetaEComparator.proposition13",
+      "signature": "theorem proposition13 {q : ℕ} (hq : 0 < q) :\n    admissible 1 q = Ioi 0 ∧\n    admissible 2 q = Ioo 0 (4 * (q : ℝ) ^ 2) ∧\n    ∀ k : ℕ, 3 ≤ k → Ioc (0 : ℝ) 2 ⊆ admissible k q ∧\n      Ici (2 * (k : ℝ) * (q : ℝ) ^ 2) ∩ admissible k q = ∅",
+      "signature_token_sha256": "99e52cbbabcbe2d90e1d0e3e798a7ef6af3e4fd808f9683a1bb4b5d562fdb925",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "CBetaEComparator.ensemble_mass_one",
+      "signature": "theorem ensemble_mass_one (n : ℕ) {beta : ℝ} (hb : 0 < beta) :\n    (∫ theta : Fin n → Angle, cbetaDensity beta hb theta ∂torusMeasure n) = 1",
+      "signature_token_sha256": "6a20b1e48537f9515f1934f9405d05bb76f571b2f77805eadaf806e410f15153",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "CBetaEComparator.beta_two_volume",
+      "signature": "theorem beta_two_volume (k q : ℕ) : leadingCoefficient k q 2 twoPositive = volume (region k q)",
+      "signature_token_sha256": "65da2886d30ae74bf2f0f32a0c692781590a51732d723aacbb17904ce31d83fb",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "CBetaEComparator.proposition23",
+      "signature": "theorem proposition23 (N k q : ℕ) {beta : ℝ} (hb : 0 < beta) (t : Fin k → Angle) :\n    (mixedMoment (N := N) q beta hb t : ℂ) =\n      jackEvaluation (2 / beta) (div_pos twoPositive hb)\n        (rectangularSignature N (k * q)) (repeated q t) /\n        ∏ j, unitPoint (t j) ^ (N * q)",
+      "signature_token_sha256": "d03b0a17fd54475bdb2ac03a7a9bb588cb06b213f41f02f6d72be7765fc422eb",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "CBetaEComparator.proposition24",
+      "signature": "theorem proposition24 (N k q : ℕ) (hN : 0 < N) (hk : 0 < k) (hq : 0 < q)\n    {beta : ℝ} (hb : 0 < beta) :\n    cbetaMoment N k q beta hb = ∑ a : JPattern N k q, a.val.toGTPattern.weight (2 / beta)",
+      "signature_token_sha256": "16a923dc0f462028a0e62f70192a6d3689ad71556efed39c00af939e30bbd3c0",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "CBetaEComparator.lemmas26_27",
+      "signature": "theorem lemmas26_27 (N k q : ℕ) :\n    ∃ S : JPattern N k q ≃ IPattern N k q,\n      (∀ (a : JPattern N k q) (r : ℕ) (hr : r ≤ k * q) (j : Fin r),\n        (S a).val.left.row r hr j = a.val.row r (leftRowBound hr) j) ∧\n      (∀ (a : JPattern N k q) (r : ℕ) (hr : r ≤ k * q) (j : Fin r),\n        (S a).val.right.row r hr j =\n          a.val.entry (2 * (k * q) - r) (j.val + (k * q - r))\n            (rightRowBound (k * q) r) (rightColumnBound hr j)) ∧\n      (∀ (a : JPattern N k q) (beta : ℝ), 0 < beta → ∀ (i : ℕ) (hi : i < k * q),\n        branchingProduct (2 / beta) (a.val.row (2 * (k * q) - i - 1) (upperEdgeLowerBound (k * q) i))\n          (a.val.row (2 * (k * q) - i - 1 + 1) (upperEdgeUpperBound hi)) =\n        branchingProduct (2 / beta) ((S a).val.right.row (i + 1) hi)\n          (Fin.cons N (Fin.snoc ((S a).val.right.row i (Nat.le_of_lt hi)) 0)))",
+      "signature_token_sha256": "55b16b8d549c7ff12e5b109d94fc24616dc8574a23be78c59c02305c9e9a31ee",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "CBetaEComparator.proposition28",
+      "signature": "theorem proposition28 (N k q : ℕ) (hN : 0 < N) (hk : 0 < k) (hq : 0 < q)\n    {beta : ℝ} (hb : 0 < beta) :\n    cbetaMoment N k q beta hb = ∑ b : IPattern N k q, b.val.weight (2 / beta)",
+      "signature_token_sha256": "f1c7efaa0526caaf6ef17b3b07f3c7be77df4315ea20e07e6fb21b08392f5438",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "CBetaEComparator.lemma32_strict",
+      "signature": "theorem lemma32_strict {n : ℕ} {delta delta' : ℝ}\n    (hd : 0 < delta) (hd' : 0 < delta') (hdd : delta' ≤ delta)\n    {y : Fin n → ℝ} {z : Fin (n + 1) → ℝ}\n    (hi : ∀ i, z i.succ < y i ∧ y i < z i.castSucc)\n    (hy1 : ∀ i, y i ≤ 1) (hz0 : ∀ i, 0 ≤ z i) :\n    ENNReal.ofReal (Real.Gamma delta ^ n) * branchingDensity delta hd y z ≤\n      ENNReal.ofReal (Real.Gamma delta' ^ n) * branchingDensity delta' hd' y z",
+      "signature_token_sha256": "262ad80d438d0e96c6b8ebd6b67d6ef977e3439910697ca3ad460d2213f89911",
+      "proof_status": "proved strict-domain comparison; partial coverage of printed Lemma 3.2",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "CBetaEComparator.lemma32_bound",
+      "signature": "theorem lemma32_bound {n : ℕ} {delta : ℝ} (hd : 0 < delta)\n    (hd1 : 1 ≤ delta) {y : Fin n → ℝ} {z : Fin (n + 1) → ℝ}\n    (hi : CBetaE.Continuous.Interlaces y z) (hy1 : ∀ i, y i ≤ 1) (hz0 : ∀ i, 0 ≤ z i) :\n    branchingDensity delta hd y z ≤ ENNReal.ofReal ((Real.Gamma delta ^ n)⁻¹)",
+      "signature_token_sha256": "72b9c90d5e2d32ff47025edb359f2d98c826ec9184f8a3d1c2956e9ca4c5985e",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "CBetaEComparator.corollary33_comparison",
+      "signature": "theorem corollary33_comparison (k q : ℕ) {beta beta' : ℝ}\n    (hb : 0 < beta) (hb' : 0 < beta') (hbb : beta ≤ beta') :\n    leadingCoefficient k q beta hb ≤\n      ENNReal.ofReal ((Real.Gamma (2 / beta') / Real.Gamma (2 / beta)) ^ ((k * q) ^ 2)) *\n        leadingCoefficient k q beta' hb'",
+      "signature_token_sha256": "1ddeefd62997d32bd30abab31a010c5a621865f496935577518e80a2ba429c71",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "CBetaEComparator.corollary33_volume",
+      "signature": "theorem corollary33_volume (k q : ℕ) {beta : ℝ}\n    (hb : 0 < beta) (hb2 : beta ≤ 2) :\n    leadingCoefficient k q beta hb ≤\n      ENNReal.ofReal ((Real.Gamma (2 / beta) ^ ((k * q) ^ 2))⁻¹) * volume (region k q) ∧\n    ENNReal.ofReal ((Real.Gamma (2 / beta) ^ ((k * q) ^ 2))⁻¹) * volume (region k q) < ⊤",
+      "signature_token_sha256": "a3011903a1091d62a176977dbb258061c8933b3befac9f2e1d938effe84eb8a5",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "CBetaEComparator.remark34",
+      "signature": "theorem remark34 (q : ℕ) :\n    AntitoneOn (fun t : ℝ => Real.Gamma t ^ (q ^ 2) *\n      ∏ i : Fin q, Real.Gamma (t * ((i.val : ℝ) + 1)) /\n        Real.Gamma (t * ((q : ℝ) + i.val + 1))) (Ioi 0)",
+      "signature_token_sha256": "d87d0884a301470f3d6dd00799978180fd4c5299c87e365d81044ddec3e45def",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "CBetaEComparator.lemma35",
+      "signature": "theorem lemma35 {q : ℕ} (hq : 0 < q) (beta : ℝ) (hb : 0 < beta) :\n    (leadingCoefficient 1 q beta hb =\n      ENNReal.ofReal (chamberConstant (2 / beta) q) *\n        ∫⁻ z in chamber q, chamberWeight (2 / beta) z) ∧\n    (leadingCoefficient 1 q beta hb = ENNReal.ofReal\n      (∏ i : Fin q, Real.Gamma (((i.val : ℝ) + 1) * (2 / beta)) /\n        Real.Gamma (((q : ℝ) + i.val + 1) * (2 / beta)))) ∧\n    (leadingCoefficient 2 q beta hb =\n      ENNReal.ofReal (chamberConstant (2 / beta) (2 * q)) *\n        ∫⁻ t in {t | traceRow hq t ∈ chamber (2 * q)},\n          chamberWeight (2 / beta) (traceRow hq t))",
+      "signature_token_sha256": "dfcb6e8a58a3fd58d488b7cebe240d69dccc4a9165560301b33b24853ae64b6a",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "CBetaEComparator.lemma36",
+      "signature": "theorem lemma36 {q : ℕ} (hq : 0 < q) : admissible 2 q = Ioo 0 (4 * (q : ℝ) ^ 2)",
+      "signature_token_sha256": "8ef7a17e8e96d114b6c59278f2209c19b59faa7c9fd04d8af0fc383a1c47ab2d",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    },
+    {
+      "declaration": "CBetaEComparator.lemma37",
+      "signature": "theorem lemma37 {k q : ℕ} (hk : 2 ≤ k) (hq : 0 < q) :\n    Ici (2 * (k : ℝ) * (q : ℝ) ^ 2) ∩ admissible k q = ∅",
+      "signature_token_sha256": "bb46a48fdccd8c88babf55821ac7a3ff875cf0910d8dd26a27eba54517063619",
+      "proof_status": "proved",
+      "external_mathematical_hypotheses": []
+    }
+  ],
+  "defining_sources": [
+    "CBetaE/CircularEnsemble.lean",
+    "CBetaE/JackEvaluation.lean",
+    "CBetaE/Frozen/ContinuousBranchingDensity.lean",
+    "CBetaE/Frozen/ContinuousArrayDensity.lean",
+    "CBetaE/Frozen/LeadingCoefficient.lean",
+    "CBetaE/Frozen/Admissible.lean",
+    "comparators/ComparatorDefinitions.lean"
+  ]
+}

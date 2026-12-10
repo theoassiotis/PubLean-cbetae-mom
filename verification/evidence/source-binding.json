@@ -1,0 +1,14 @@
+{
+  "scope": "383 Lean sources: 379 production, three Comparator modules and the exact-type verification probe",
+  "candidate_mathematical_source_sha256": "e87480d63487f0df193913fa678948671122b6bee252475d025e5eac29925b6b",
+  "binding": "All source contracts have identical executable Lean tokens to the accepted historical inputs. Only documentation comments and package locations changed. Lake source directories now point to comparators/. No compiler run of the relocated snapshot was performed.",
+  "comparison_count": 383,
+  "compiled_candidate": false,
+  "historical_checker_input_hashes": {
+    "comparators/Challenge.lean": "b2f9e700e44894474a0e367bee94051562ac8a2d0b964bc3fab79f101c44a08a",
+    "comparators/ComparatorDefinitions.lean": "beb41d98c5489ee85a10c0095f2fd430702a138156d51c4b9efbcb483b7c51d5",
+    "comparators/Solution.lean": "7e0eb9f89b3ae38530b2ea5242205d79f5361adefaf9144a9b480b0763717532",
+    "comparators/comparator-nanoda.json": "f1fd1d4c9108e29cd92d3f76d0647dfbe3046d24369e7c6ef6c4a1e7f2aa54a0",
+    "comparators/comparator.json": "92edc233ce7dfa10e8f476c66e368167fa76ff60d9b2edda1976cb7210c0a0ca"
+  }
+}

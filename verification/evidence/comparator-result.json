@@ -1,0 +1,47 @@
+{
+  "utc": "2026-12-05T20:33:48.362518+00:00",
+  "configuration": "comparator-nanoda.json",
+  "theorem_names": [
+    "CBetaEComparator.theorem11",
+    "CBetaEComparator.proposition12",
+    "CBetaEComparator.proposition13",
+    "CBetaEComparator.ensemble_mass_one",
+    "CBetaEComparator.beta_two_volume",
+    "CBetaEComparator.proposition23",
+    "CBetaEComparator.proposition24",
+    "CBetaEComparator.lemmas26_27",
+    "CBetaEComparator.proposition28",
+    "CBetaEComparator.lemma32_strict",
+    "CBetaEComparator.lemma32_bound",
+    "CBetaEComparator.corollary33_comparison",
+    "CBetaEComparator.corollary33_volume",
+    "CBetaEComparator.remark34",
+    "CBetaEComparator.lemma35",
+    "CBetaEComparator.lemma36",
+    "CBetaEComparator.lemma37"
+  ],
+  "verified_sandbox": "core Bubblewrap nested in an isolated networkless Ubuntu 24.04 container",
+  "container_image_id": "sha256:3ef4aef6ef207f625f2f7f3f6bbdd5eae0c34708ab3aad775f8da172258d911f",
+  "verifier_exit_status": 0,
+  "early_attempt_exit_statuses": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "challenge_build_jobs": 6282,
+  "solution_build_jobs": 7122,
+  "ordinary_build_jobs": 7140,
+  "challenge_only_warning_count": 17,
+  "statements_agree": true,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "independent_axiom_reports": 17,
+  "accepted_by": [
+    "Lean default kernel",
+    "Nanoda"
+  ]
+}

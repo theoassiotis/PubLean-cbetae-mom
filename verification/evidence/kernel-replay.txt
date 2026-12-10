@@ -1,0 +1,54 @@
+CBetaE.UnconditionalPaperTheorems
+replaying CBetaE.UnconditionalPaperTheorems
+exit status: 0
+CBetaE.MatsumotoIdentity
+replaying CBetaE.MatsumotoIdentity
+exit status: 0
+CBetaE.Proposition13
+replaying CBetaE.Proposition13
+exit status: 0
+CBetaE.Frozen.MomentPatternEquiv
+replaying CBetaE.Frozen.MomentPatternEquiv
+exit status: 0
+CBetaE.Frozen.MomentWeightIdentity
+replaying CBetaE.Frozen.MomentWeightIdentity
+exit status: 0
+CBetaE.DysonNormalization
+replaying CBetaE.DysonNormalization
+exit status: 0
+CBetaE.JackSymmetry
+replaying CBetaE.JackSymmetry
+exit status: 0
+CBetaE.BranchingDensityBound
+replaying CBetaE.BranchingDensityBound
+exit status: 0
+CBetaE.DensityBoundaryConvention
+replaying CBetaE.DensityBoundaryConvention
+exit status: 0
+CBetaE.CoefficientComparison
+replaying CBetaE.CoefficientComparison
+exit status: 0
+CBetaE.GammaProductMonotonicity
+replaying CBetaE.GammaProductMonotonicity
+exit status: 0
+CBetaE.Lemma35
+replaying CBetaE.Lemma35
+exit status: 0
+CBetaE.Lemma36
+replaying CBetaE.Lemma36
+exit status: 0
+CBetaE.Lemma37
+replaying CBetaE.Lemma37
+exit status: 0
+CBetaE.Proposition12
+replaying CBetaE.Proposition12
+exit status: 0
+CBetaE.Theorem11
+replaying CBetaE.Theorem11
+exit status: 0
+CBetaE.Proposition24
+replaying CBetaE.Proposition24
+exit status: 0
+CBetaE.Proposition28
+replaying CBetaE.Proposition28
+exit status: 0

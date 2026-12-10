@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the mathematical paper when using this formalisation."
+type: software
+license: Apache-2.0
+title: "CβE partition-function moments: Lean formalisation"
+authors:
+  - family-names: Assiotis
+    given-names: Theodoros
+preferred-citation:
+  type: article
+  title: "On the moments of the partition function of the CβE field"
+  authors:
+    - family-names: Assiotis
+      given-names: Theodoros
+  url: "https://arxiv.org/abs/2011.10323v3"

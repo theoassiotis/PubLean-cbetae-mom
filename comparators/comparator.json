@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CBetaEComparator.theorem11",
+    "CBetaEComparator.proposition12",
+    "CBetaEComparator.proposition13",
+    "CBetaEComparator.ensemble_mass_one",
+    "CBetaEComparator.beta_two_volume",
+    "CBetaEComparator.proposition23",
+    "CBetaEComparator.proposition24",
+    "CBetaEComparator.lemmas26_27",
+    "CBetaEComparator.proposition28",
+    "CBetaEComparator.lemma32_strict",
+    "CBetaEComparator.lemma32_bound",
+    "CBetaEComparator.corollary33_comparison",
+    "CBetaEComparator.corollary33_volume",
+    "CBetaEComparator.remark34",
+    "CBetaEComparator.lemma35",
+    "CBetaEComparator.lemma36",
+    "CBetaEComparator.lemma37"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

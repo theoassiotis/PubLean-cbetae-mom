@@ -1,0 +1,6 @@
+{
+  "parallel_replay_exit_status": 139,
+  "fresh_environment_replay_exit_status": 124,
+  "fresh_environment_time_limit_seconds": 180,
+  "serial_principal_modules_accepted": 18
+}
