@@ -1,0 +1,442 @@
+'StatementAudit.ensemble_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementAudit.expectation_eq_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementAudit.unitPoint_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementAudit.angleIntegral_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementAudit.printed_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+integral_cbetaDensity : ∀ (n : ℕ) {beta : ℝ} (hb : 0 < beta),
+  ∫ (theta : Fin n → Angle), cbetaDensity beta hb theta ∂torusMeasure n = 1
+'CBetaE.integral_cbetaDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@cbetaDensity_nonneg : ∀ {N : ℕ} {beta : ℝ} (hb : 0 < beta) (theta : Fin N → Angle), 0 ≤ cbetaDensity beta hb theta
+'CBetaE.cbetaDensity_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+integrable_cbetaMoment : ∀ (N k q : ℕ) {beta : ℝ} (hb : 0 < beta),
+  Integrable (fun theta => cbetaDensity beta hb theta * partitionFunction theta q ^ k) (torusMeasure N)
+'CBetaE.integrable_cbetaMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+moment_eq_integral_mixedMoment : ∀ (N k q : ℕ) {beta : ℝ} (hb : 0 < beta),
+  cbetaMoment N k q beta hb = ∫ (t : Fin k → Angle), mixedMoment q beta hb t ∂torusMeasure k
+'CBetaE.moment_eq_integral_mixedMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+integral_fourier_mode : ∀ (n : ℤ), ∫ (t : Angle), (fourier n) t ∂angleMeasure = if n = 0 then 1 else 0
+'CBetaE.integral_fourier_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+momentPatternEquiv : (N k q : ℕ) → JPattern N k q ≃ IPattern N k q
+'CBetaE.momentPatternEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@momentPatternEquiv_left : ∀ {N k q : ℕ} (a : JPattern N k q) (r : ℕ) (hr : r ≤ k * q) (i : Fin r),
+  (↑((momentPatternEquiv N k q) a)).left.row r hr i = (↑a).row r ⋯ i
+'CBetaE.momentPatternEquiv_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+@momentPatternEquiv_right : ∀ {N k q : ℕ} (a : JPattern N k q) (r : ℕ) (hr : r ≤ k * q) (i : Fin r),
+  (↑((momentPatternEquiv N k q) a)).right.row r hr i = (↑a).entry (2 * (k * q) - r) (↑i + (k * q - r)) ⋯ ⋯
+'CBetaE.momentPatternEquiv_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+@moment_weight_identity : ∀ {N k q : ℕ} (a : JPattern N k q) {beta : ℝ},
+  0 < beta →
+    ∀ (i : ℕ) (hi : i < k * q),
+      branchingProduct (2 / beta) ((↑a).row (2 * (k * q) - i - 1) ⋯) ((↑a).row (2 * (k * q) - i - 1 + 1) ⋯) =
+        branchingProduct (2 / beta) ((↑((momentPatternEquiv N k q) a)).right.row (i + 1) hi)
+          (CBetaE.edgeExtension N ((↑((momentPatternEquiv N k q) a)).right.row i ⋯))
+'CBetaE.moment_weight_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CBetaE.interlaces_edgeExtension : ∀ {n N : ℕ} {mu : Fin n → ℕ} {nu : Fin (n + 1) → ℕ},
+  CBetaE.Interlaces mu nu → (∀ (i : Fin (n + 1)), nu i ≤ N) → CBetaE.Interlaces nu (CBetaE.edgeExtension N mu)
+'CBetaE.interlaces_edgeExtension' depends on axioms: [propext, Quot.sound]
+@branchingProduct_pos : ∀ {n : ℕ} {delta : ℝ},
+  0 < delta →
+    ∀ {mu : Fin n → ℕ} {lam : Fin (n + 1) → ℕ},
+      Antitone mu → CBetaE.Interlaces mu lam → 0 < branchingProduct delta mu lam
+'CBetaE.branchingProduct_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@branchingProduct_one : ∀ {n : ℕ} {mu : Fin n → ℕ} {lam : Fin (n + 1) → ℕ},
+  Antitone mu → CBetaE.Interlaces mu lam → branchingProduct 1 mu lam = 1
+'CBetaE.branchingProduct_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+rising_eq_prod : ∀ (x : ℝ) (n : ℕ), rising x n = ∏ j ∈ Finset.range n, (x + ↑j)
+'CBetaE.rising_eq_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@rising_eq_gamma_ratio : ∀ {x : ℝ}, 0 < x → ∀ (n : ℕ), rising x n = Real.Gamma (x + ↑n) / Real.Gamma x
+'CBetaE.rising_eq_gamma_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+@branchingProduct_eq_gammaGap : ∀ {n : ℕ} {delta : ℝ},
+  0 < delta →
+    ∀ {mu : Fin n → ℕ} {lam : Fin (n + 1) → ℕ},
+      Antitone mu →
+        CBetaE.Interlaces mu lam →
+          branchingProduct delta mu lam =
+            ∏ i,
+              ∏ j,
+                if i ≤ j then
+                  gammaGap delta (↑j - ↑i) (mu i - lam j.succ) / gammaGap delta (↑j - ↑i) (mu i - mu j) *
+                    (gammaGap delta (↑j - ↑i) (lam i.castSucc - mu j) /
+                      gammaGap delta (↑j - ↑i) (lam i.castSucc - lam j.succ))
+                else 1
+'CBetaE.branchingProduct_eq_gammaGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@tendsto_gamma_ratio : ∀ {a b : ℝ},
+  0 < a → 0 < b → Tendsto (fun n => Real.Gamma (a + ↑n) / Real.Gamma (b + ↑n) / ↑n ^ (a - b)) atTop (𝓝 1)
+'CBetaE.tendsto_gamma_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+@tendsto_branchingDensity : ∀ {n : ℕ} {delta : ℝ} (hd : 0 < delta) (mu : ℕ → Fin n → ℕ) (lam : ℕ → Fin (n + 1) → ℕ),
+  (∀ (N : ℕ), Antitone (mu N)) →
+    (∀ (N : ℕ), CBetaE.Interlaces (mu N) (lam N)) →
+      ∀ (y : Fin n → ℝ) (z : Fin (n + 1) → ℝ),
+        StrictAnti y →
+          (∀ (i : Fin n), z i.succ < y i ∧ y i < z i.castSucc) →
+            (∀ (i : Fin n), Tendsto (fun N => ↑(mu N i) / ↑N) atTop (𝓝 (y i))) →
+              (∀ (i : Fin (n + 1)), Tendsto (fun N => ↑(lam N i) / ↑N) atTop (𝓝 (z i))) →
+                Tendsto (fun N => branchingProduct delta (mu N) (lam N) / ↑N ^ (↑n * (delta - 1))) atTop
+                  (𝓝 (branchingDensity delta hd y z).toReal)
+'CBetaE.tendsto_branchingDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@eval₂_jackPolynomial : ∀ {n : ℕ} (delta : ℝ) (hd : 0 < delta) (top : Signature n) (z : Fin n → ℂ),
+  MvPolynomial.eval₂ Complex.ofRealHom z (jackPolynomial delta hd top) = jackEvaluation delta hd top z
+'CBetaE.eval₂_jackPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+@isSymmetric_jackPolynomial : ∀ {n : ℕ} {delta : ℝ} (hd : 0 < delta) (top : Signature n),
+  (jackPolynomial delta hd top).IsSymmetric
+'CBetaE.isSymmetric_jackPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+@circularJackRectangleIntegral_normalized_projection : ∀ {n : ℕ} {delta : ℝ} (hd : 0 < delta) (L : ℕ)
+  (top : Signature n), circularJackRectangleIntegral delta hd L top = if top = constantSignature n L then 1 else 0
+'CBetaE.circularJackRectangleIntegral_normalized_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@integral_dualCauchy_circular : ∀ {n : ℕ} {delta : ℝ} (hd : 0 < delta) (L : ℕ) (y : Fin (2 * L) → ℂ),
+  ∫ (theta : Fin n → Angle),
+      ↑(cbetaDensity (2 * delta) ⋯ theta) * (∏ i, unitPoint (theta i)) ^ L *
+        ∏ i, ∏ j, (1 + star (unitPoint (theta i)) * y j) ∂torusMeasure n =
+    jackEvaluation delta⁻¹ ⋯ (rectangularSignature n L) y
+'CBetaE.integral_dualCauchy_circular' depends on axioms: [propext, Classical.choice, Quot.sound]
+matsumoto_identity : ∀ (N k q : ℕ) {beta : ℝ} (hb : 0 < beta) (t : Fin k → Angle),
+  ↑(mixedMoment q beta hb t) = jackMomentIntegrand N k q beta hb t
+'CBetaE.matsumoto_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+proposition_2_4 : ∀ (N k q : ℕ),
+  0 < N →
+    0 < k →
+      0 < q →
+        ∀ {beta : ℝ} (hb : 0 < beta),
+          (∀ (t : Fin k → Angle), ↑(mixedMoment q beta hb t) = jackMomentIntegrand N k q beta hb t) →
+            cbetaMoment N k q beta hb = ∑ a, (↑a).weight (2 / beta)
+'CBetaE.proposition_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+proposition_2_4_unconditional : ∀ (N k q : ℕ),
+  0 < N → 0 < k → 0 < q → ∀ {beta : ℝ} (hb : 0 < beta), cbetaMoment N k q beta hb = ∑ a, (↑a).weight (2 / beta)
+'CBetaE.proposition_2_4_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+proposition_2_8 : ∀ (N k q : ℕ),
+  0 < N →
+    0 < k →
+      0 < q →
+        ∀ {beta : ℝ} (hb : 0 < beta),
+          (∀ (t : Fin k → Angle), ↑(mixedMoment q beta hb t) = jackMomentIntegrand N k q beta hb t) →
+            cbetaMoment N k q beta hb = ∑ b, (↑b).weight (2 / beta)
+'CBetaE.proposition_2_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+proposition_2_8_unconditional : ∀ (N k q : ℕ),
+  0 < N → 0 < k → 0 < q → ∀ {beta : ℝ} (hb : 0 < beta), cbetaMoment N k q beta hb = ∑ b, (↑b).weight (2 / beta)
+'CBetaE.proposition_2_8_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+moment_eq_paired : ∀ (N k q : ℕ) {beta : ℝ} (hb : 0 < beta), cbetaMoment N k q beta hb = ∑ b, (↑b).weight (2 / beta)
+'CBetaE.moment_eq_paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+antitoneOn_Gamma_product : ∀ (q : ℕ),
+  AntitoneOn (fun t => Real.Gamma t ^ q ^ 2 * ∏ i, Real.Gamma (t * (↑↑i + 1)) / Real.Gamma (t * (↑q + ↑↑i + 1)))
+    (Set.Ioi 0)
+'CBetaE.antitoneOn_Gamma_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+arrayReductionConstant_eq_prod : ∀ (delta : ℝ) (m : ℕ),
+  arrayReductionConstant delta m = ∏ i, Real.Gamma delta / Real.Gamma ((↑↑i + 1) * delta) ^ 2
+'CBetaE.arrayReductionConstant_eq_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@selbergKernel_eq_source_integrand : ∀ {m : ℕ} (delta : ℝ) {z : Fin m → ℝ},
+  z ∈ closedOrderedUnitRegion m →
+    selbergKernel delta delta delta z =
+      ENNReal.ofReal ((∏ i, ∏ j, if i < j then (z i - z j) ^ (2 * delta) else 1) * ∏ i, (z i * (1 - z i)) ^ (delta - 1))
+'CBetaE.selbergKernel_eq_source_integrand' depends on axioms: [propext, Classical.choice, Quot.sound]
+@orbitalArrayIntegral_eq : ∀ {delta : ℝ} (hd : 0 < delta) (m : ℕ) (z : Fin m → ℝ),
+  StrictAnti z →
+    orbitalArrayIntegral delta hd m z = ENNReal.ofReal (orbitalArrayConstant delta m * absoluteVandermonde z ^ delta)
+'CBetaE.orbitalArrayIntegral_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@rightOrbitalArrayIntegral_eq : ∀ {delta : ℝ} (hd : 0 < delta) (m : ℕ),
+  ∀ z ∈ orderedUnitRegion m,
+    rightOrbitalArrayIntegral delta hd m z =
+      ENNReal.ofReal
+        (rightOrbitalArrayConstant delta m * absoluteVandermonde z ^ delta * selbergEndpointProduct delta delta z)
+'CBetaE.rightOrbitalArrayIntegral_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+iteratedArrayIntegral_left : ∀ (delta : ℝ) (hd : 0 < delta) (m : ℕ) (z : Fin m → ℝ),
+  iteratedArrayIntegral (leftArrayEdge delta hd) m z = orbitalArrayIntegral delta hd m z
+'CBetaE.iteratedArrayIntegral_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+iteratedArrayIntegral_right : ∀ (delta : ℝ) (hd : 0 < delta) (m : ℕ) (z : Fin m → ℝ),
+  iteratedArrayIntegral (rightArrayEdge delta hd) m z = rightOrbitalArrayIntegral delta hd m z
+'CBetaE.iteratedArrayIntegral_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+@lintegral_dixon_anderson : ∀ {n : ℕ} {z : Fin (n + 1) → ℝ},
+  StrictAnti z →
+    ∀ (a : Fin (n + 1) → ℝ),
+      (∀ (i : Fin (n + 1)), 0 < a i) →
+        ∫⁻ (y : Fin n → ℝ) in interlacingBox z, ENNReal.ofReal (absoluteVandermonde y * dixonCrossProduct z a y) =
+          ENNReal.ofReal (dixonUpperProduct z a * ((∏ i, Real.Gamma (a i)) / Real.Gamma (∑ i, a i)))
+'CBetaE.lintegral_dixon_anderson' depends on axioms: [propext, Classical.choice, Quot.sound]
+orderedSelbergIntegral_eq : ∀ (n : ℕ) (a b c : ℝ),
+  0 < a → 0 < b → 0 < c → orderedSelbergIntegral n a b c = ENNReal.ofReal (selbergConstant n a b c)
+'CBetaE.orderedSelbergIntegral_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@branchingDensity_toReal_eq_limit : ∀ {n : ℕ} {delta : ℝ} (hd : 0 < delta) {y : Fin n → ℝ} {z : Fin (n + 1) → ℝ},
+  StrictAnti y →
+    (∀ (i : Fin n), z i.succ < y i ∧ y i < z i.castSucc) →
+      (branchingDensity delta hd y z).toReal = branchingLimitProduct delta y z
+'CBetaE.branchingDensity_toReal_eq_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem_1_1 : ∀ (k q : ℕ),
+  0 < k →
+    0 < q →
+      ∀ (beta : ℝ) (hb : 0 < beta),
+        (k = 2 → beta < 4 * ↑q ^ 2) →
+          (3 ≤ k → beta ≤ 2) →
+            (∀ (N : ℕ),
+                0 < N → ∀ (t : Fin k → Angle), ↑(mixedMoment q beta hb t) = jackMomentIntegrand N k q beta hb t) →
+              Tendsto (fun N => ↑N ^ (-(2 / beta * ↑(k * q) ^ 2 - ↑(k - 1))) * cbetaMoment N k q beta hb) atTop
+                  (𝓝 (leadingCoefficient k q beta hb).toReal) ∧
+                0 < leadingCoefficient k q beta hb ∧ leadingCoefficient k q beta hb < ∞
+'CBetaE.Continuous.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem_1_1_unconditional : ∀ (k q : ℕ),
+  0 < k →
+    0 < q →
+      ∀ (beta : ℝ) (hb : 0 < beta),
+        (k = 2 → beta < 4 * ↑q ^ 2) →
+          (3 ≤ k → beta ≤ 2) →
+            Tendsto (fun N => ↑N ^ (-(2 / beta * ↑(k * q) ^ 2 - ↑(k - 1))) * cbetaMoment N k q beta hb) atTop
+                (𝓝 (leadingCoefficient k q beta hb).toReal) ∧
+              0 < leadingCoefficient k q beta hb ∧ leadingCoefficient k q beta hb < ∞
+'CBetaE.Continuous.theorem_1_1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+proposition_1_2 : ∀ (k q : ℕ),
+  0 < k →
+    0 < q →
+      ∀ (beta : ℝ) (hbeta : beta ∈ admissible k q),
+        (∀ (N : ℕ), 0 < N → ∀ (t : Fin k → Angle), ↑(mixedMoment q beta ⋯ t) = jackMomentIntegrand N k q beta ⋯ t) →
+          Tendsto (fun N => ↑N ^ (-(2 / beta * ↑(k * q) ^ 2 - ↑(k - 1))) * cbetaMoment N k q beta ⋯) atTop
+            (𝓝 (leadingCoefficient k q beta ⋯).toReal)
+'CBetaE.Continuous.proposition_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+proposition_1_2_unconditional : ∀ (k q : ℕ),
+  0 < k →
+    0 < q →
+      ∀ (beta : ℝ) (hbeta : beta ∈ admissible k q),
+        Tendsto (fun N => ↑N ^ (-(2 / beta * ↑(k * q) ^ 2 - ↑(k - 1))) * cbetaMoment N k q beta ⋯) atTop
+          (𝓝 (leadingCoefficient k q beta ⋯).toReal)
+'CBetaE.Continuous.proposition_1_2_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+@proposition_1_3 : ∀ {q : ℕ},
+  0 < q →
+    admissible 1 q = Set.Ioi 0 ∧
+      admissible 2 q = Set.Ioo 0 (4 * ↑q ^ 2) ∧
+        ∀ (k : ℕ), 3 ≤ k → Set.Ioc 0 2 ⊆ admissible k q ∧ Set.Ici (2 * ↑k * ↑q ^ 2) ∩ admissible k q = ∅
+'CBetaE.Continuous.proposition_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+@moment_two_eq_card_unconditional : ∀ {N k q : ℕ},
+  0 < N → 0 < k → 0 < q → cbetaMoment N k q 2 moment_two_eq_card_unconditional._proof_1 = ↑(Nat.card (IPattern N k q))
+'CBetaE.Continuous.moment_two_eq_card_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+moment_limit_beta_two_unconditional : ∀ (k q : ℕ),
+  0 < k →
+    0 < q →
+      Tendsto
+        (fun N =>
+          ↑N ^ (-(2 / 2 * ↑(k * q) ^ 2 - ↑(k - 1))) * cbetaMoment N k q 2 moment_two_eq_card_unconditional._proof_1)
+        atTop (𝓝 (leadingCoefficient k q 2 moment_two_eq_card_unconditional._proof_1).toReal)
+'CBetaE.Continuous.moment_limit_beta_two_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+moment_limit_one_unconditional : ∀ (q : ℕ),
+  0 < q →
+    ∀ (beta : ℝ) (hb : 0 < beta),
+      Tendsto (fun N => ↑N ^ (-(2 / beta * ↑(1 * q) ^ 2 - ↑(1 - 1))) * cbetaMoment N 1 q beta hb) atTop
+          (𝓝 (∏ i, Real.Gamma ((↑↑i + 1) * (2 / beta)) / Real.Gamma ((↑q + ↑↑i + 1) * (2 / beta)))) ∧
+        0 < leadingCoefficient 1 q beta hb ∧ leadingCoefficient 1 q beta hb < ∞
+'CBetaE.Continuous.moment_limit_one_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+moment_limit_two_unconditional : ∀ (q : ℕ),
+  0 < q →
+    ∀ (beta : ℝ) (hb : 0 < beta),
+      beta < 4 * ↑q ^ 2 →
+        Tendsto (fun N => ↑N ^ (-(2 / beta * ↑(2 * q) ^ 2 - ↑(2 - 1))) * cbetaMoment N 2 q beta hb) atTop
+            (𝓝 (leadingCoefficient 2 q beta hb).toReal) ∧
+          0 < leadingCoefficient 2 q beta hb ∧ leadingCoefficient 2 q beta hb < ∞
+'CBetaE.Continuous.moment_limit_two_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+moment_limit_of_le_two_unconditional : ∀ (k q : ℕ),
+  0 < k →
+    0 < q →
+      ∀ (beta : ℝ) (hb : 0 < beta),
+        beta ≤ 2 →
+          Tendsto (fun N => ↑N ^ (-(2 / beta * ↑(k * q) ^ 2 - ↑(k - 1))) * cbetaMoment N k q beta hb) atTop
+              (𝓝 (leadingCoefficient k q beta hb).toReal) ∧
+            0 < leadingCoefficient k q beta hb ∧ leadingCoefficient k q beta hb < ∞
+'CBetaE.Continuous.moment_limit_of_le_two_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+@moment_eq_grid_sum_unconditional : ∀ {N k q : ℕ} [inst : NeZero N] [inst_1 : NeZero q] (hN : 0 < N),
+  0 < k →
+    ∀ (hq : 0 < q) {beta : ℝ} (hb : 0 < beta),
+      cbetaMoment N k q beta hb = ∑ z, (↑(gridIPattern hN hq z)).weight (2 / beta)
+'CBetaE.Continuous.moment_eq_grid_sum_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+@diagonalConstraints_iff_rowConstraints : ∀ {k q : ℕ},
+  0 < q → ∀ (y : SquareIndex (k * q) → ℝ), HasDiagonalConstraints k q y ↔ HasRowConstraints k q y
+'CBetaE.Continuous.diagonalConstraints_iff_rowConstraints' depends on axioms: [propext, Classical.choice, Quot.sound]
+@sourceDomain_iff : ∀ {k q : ℕ},
+  0 < q →
+    ∀ (y : SquareIndex (k * q) → ℝ),
+      HasRowConstraints k q y →
+        (restrict y ∈ region k q ↔
+          (∀ (p : SquareIndex (k * q)), 0 ≤ y p ∧ y p ≤ 1) ∧
+            (∀ (r : ℕ) (hr : r < k * q), Continuous.Interlaces (leftRow y r ⋯) (leftRow y (r + 1) hr)) ∧
+              ∀ (r : ℕ) (hr : r < k * q), Continuous.Interlaces (rightRow y r ⋯) (rightRow y (r + 1) hr))
+'CBetaE.Continuous.sourceDomain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+constrainedCoordinatesEquiv : (k q : ℕ) → (FreeIndex k q → ℝ) ≃ { y // HasDiagonalConstraints k q y }
+'CBetaE.Continuous.constrainedCoordinatesEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@card_freeIndex : ∀ {k q : ℕ}, 0 < q → Fintype.card (FreeIndex k q) = (k * q) ^ 2 - (k - 1)
+'CBetaE.Continuous.card_freeIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@patternGridEquiv : {N k q : ℕ} → 0 < N → 0 < q → IPattern N k q ≃ GridPoint N k q
+'CBetaE.Continuous.patternGridEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+leadingCoefficient_two : ∀ (k q : ℕ), leadingCoefficient k q 2 leadingCoefficient_two._proof_1 = volume (region k q)
+'CBetaE.Continuous.leadingCoefficient_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+leadingCoefficient_pos : ∀ (k q : ℕ) {beta : ℝ} (hb : 0 < beta), 0 < leadingCoefficient k q beta hb
+'CBetaE.Continuous.leadingCoefficient_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+volume_region_sdiff_strictRegion : ∀ (k q : ℕ), volume (region k q \ strictRegion k q) = 0
+'CBetaE.Continuous.volume_region_sdiff_strictRegion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@tendsto_pattern_weight_interior : ∀ {k q : ℕ},
+  0 < q →
+    ∀ {delta : ℝ} (hd : 0 < delta) (a : (N : ℕ) → IPattern N k q) {x : FreeIndex k q → ℝ},
+      x ∈ strictRegion k q →
+        Tendsto (fun N => restrict (normalisedSquare ↑(a N))) atTop (𝓝 x) →
+          Tendsto (fun N => (↑(a N)).weight delta / ↑N ^ (↑(k * q) ^ 2 * (delta - 1))) atTop
+            (𝓝 (arrayDensity k q delta hd x).toReal)
+'CBetaE.Continuous.tendsto_pattern_weight_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+@pattern_boundary_tightness : ∀ {k q : ℕ},
+  0 < q →
+    ∀ (beta : ℝ) (hb : 0 < beta),
+      leadingCoefficient k q beta hb < ∞ →
+        ∀ (eps : ℝ), 0 < eps → ∃ eta, 0 < eta ∧ ∀ᶠ (N : ℕ) in atTop, patternBoundaryMass N k q (2 / beta) eta < eps
+'CBetaE.Continuous.pattern_boundary_tightness' depends on axioms: [propext, Classical.choice, Quot.sound]
+@tendsto_pattern_mass : ∀ {k q : ℕ},
+  0 < q →
+    ∀ (beta : ℝ) (hb : 0 < beta),
+      leadingCoefficient k q beta hb < ∞ →
+        Tendsto (fun N => patternMass N k q (2 / beta)) atTop (𝓝 (leadingCoefficient k q beta hb).toReal)
+'CBetaE.Continuous.tendsto_pattern_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@branchingDensity_parameter_comparison_strict_ennreal : ∀ {n : ℕ} {delta delta' : ℝ} (hd : 0 < delta)
+  (hd' : 0 < delta'),
+  delta' ≤ delta →
+    ∀ {y : Fin n → ℝ} {z : Fin (n + 1) → ℝ},
+      (∀ (i : Fin n), z i.succ < y i ∧ y i < z i.castSucc) →
+        (∀ (i : Fin n), y i ≤ 1) →
+          (∀ (i : Fin (n + 1)), 0 ≤ z i) →
+            ENNReal.ofReal (Real.Gamma delta ^ n) * branchingDensity delta hd y z ≤
+              ENNReal.ofReal (Real.Gamma delta' ^ n) * branchingDensity delta' hd' y z
+'CBetaE.Continuous.branchingDensity_parameter_comparison_strict_ennreal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@branchingDensity_le_gamma_inv : ∀ {n : ℕ} {delta : ℝ} (hd : 0 < delta),
+  1 ≤ delta →
+    ∀ {y : Fin n → ℝ} {z : Fin (n + 1) → ℝ},
+      Continuous.Interlaces y z →
+        (∀ (i : Fin n), y i ≤ 1) →
+          (∀ (i : Fin (n + 1)), 0 ≤ z i) → branchingDensity delta hd y z ≤ ENNReal.ofReal (Real.Gamma delta ^ n)⁻¹
+'CBetaE.Continuous.branchingDensity_le_gamma_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+collapsed_branchingDensity_comparison_fails : (Continuous.Interlaces (fun x => 0) fun x => 0) ∧
+  ¬(ENNReal.ofReal (Real.Gamma 1) ^ 1 *
+        branchingDensity 1 collapsed_branchingDensity_comparison_fails._proof_1 (fun x => 0) fun x => 0) ≤
+      ENNReal.ofReal (Real.Gamma (1 / 2)) ^ 1 *
+        branchingDensity (1 / 2) collapsed_branchingDensity_half._proof_1 (fun x => 0) fun x => 0
+'CBetaE.Continuous.collapsed_branchingDensity_comparison_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@arrayDensity_parameter_comparison_ae : ∀ {k q : ℕ} {delta delta' : ℝ} (hd : 0 < delta) (hd' : 0 < delta'),
+  delta' ≤ delta →
+    ∀ᵐ (x : FreeIndex k q → ℝ) ∂volume.restrict (region k q),
+      arrayDensity k q delta hd x ≤
+        ENNReal.ofReal ((Real.Gamma delta' / Real.Gamma delta) ^ (k * q) ^ 2) * arrayDensity k q delta' hd' x
+'CBetaE.Continuous.arrayDensity_parameter_comparison_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+leadingCoefficient_comparison : ∀ (k q : ℕ) {beta beta' : ℝ} (hb : 0 < beta) (hb' : 0 < beta'),
+  beta ≤ beta' →
+    leadingCoefficient k q beta hb ≤
+      ENNReal.ofReal ((Real.Gamma (2 / beta') / Real.Gamma (2 / beta)) ^ (k * q) ^ 2) * leadingCoefficient k q beta' hb'
+'CBetaE.Continuous.leadingCoefficient_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+leadingCoefficient_le_gamma_volume : ∀ (k q : ℕ) {beta : ℝ} (hb : 0 < beta),
+  beta ≤ 2 →
+    leadingCoefficient k q beta hb ≤ ENNReal.ofReal (Real.Gamma (2 / beta) ^ (k * q) ^ 2)⁻¹ * volume (region k q)
+'CBetaE.Continuous.leadingCoefficient_le_gamma_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+leadingCoefficient_one_integral : ∀ (q : ℕ) (beta : ℝ) (hb : 0 < beta),
+  leadingCoefficient 1 q beta hb =
+    ENNReal.ofReal (arrayReductionConstant (2 / beta) q) *
+      ∫⁻ (z : Fin q → ℝ) in closedOrderedUnitRegion q, selbergKernel (2 / beta) (2 / beta) (2 / beta) z
+'CBetaE.Continuous.leadingCoefficient_one_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+@leadingCoefficient_two_integral : ∀ {q : ℕ} (hq : 0 < q) (beta : ℝ) (hb : 0 < beta),
+  leadingCoefficient 2 q beta hb =
+    ENNReal.ofReal (arrayReductionConstant (2 / beta) (2 * q)) *
+      ∫⁻ (t : Fin (2 * q - 1) → ℝ) in {t | balancedMiddleRow hq t ∈ closedOrderedUnitRegion (2 * q)},
+        selbergKernel (2 / beta) (2 / beta) (2 / beta) (balancedMiddleRow hq t)
+'CBetaE.Continuous.leadingCoefficient_two_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+@lemma_3_5 : ∀ {q : ℕ} (hq : 0 < q) (beta : ℝ) (hb : 0 < beta),
+  leadingCoefficient 1 q beta hb =
+      ENNReal.ofReal (arrayReductionConstant (2 / beta) q) *
+        ∫⁻ (z : Fin q → ℝ) in closedOrderedUnitRegion q, selbergKernel (2 / beta) (2 / beta) (2 / beta) z ∧
+    leadingCoefficient 1 q beta hb =
+        ENNReal.ofReal (∏ i, Real.Gamma ((↑↑i + 1) * (2 / beta)) / Real.Gamma ((↑q + ↑↑i + 1) * (2 / beta))) ∧
+      leadingCoefficient 2 q beta hb =
+        ENNReal.ofReal (arrayReductionConstant (2 / beta) (2 * q)) *
+          ∫⁻ (t : Fin (2 * q - 1) → ℝ) in {t | balancedMiddleRow hq t ∈ closedOrderedUnitRegion (2 * q)},
+            selbergKernel (2 / beta) (2 / beta) (2 / beta) (balancedMiddleRow hq t)
+'CBetaE.Continuous.lemma_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+@lemma_3_6 : ∀ {q : ℕ}, 0 < q → admissible 2 q = Set.Ioo 0 (4 * ↑q ^ 2)
+'CBetaE.Continuous.lemma_3_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+@lemma_3_7 : ∀ {k q : ℕ}, 2 ≤ k → 0 < q → Set.Ici (2 * ↑k * ↑q ^ 2) ∩ admissible k q = ∅
+'CBetaE.Continuous.lemma_3_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+@leadingCoefficient_eq_top_of_large_beta : ∀ {k q : ℕ},
+  2 ≤ k → 0 < q → ∀ (beta : ℝ) (hb : 0 < beta), 2 * ↑k * ↑q ^ 2 ≤ beta → leadingCoefficient k q beta hb = ∞
+'CBetaE.Continuous.leadingCoefficient_eq_top_of_large_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+def CBetaE.angleMeasure : Measure Angle :=
+AddCircle.haarAddCircle
+def CBetaE.torusMeasure : (n : ℕ) → Measure (Fin n → Angle) :=
+fun n => Measure.pi fun x => angleMeasure
+def CBetaE.cbetaNormalization : ℕ → ℝ → ℝ :=
+fun N beta => Real.Gamma (1 + beta / 2) ^ N / Real.Gamma (1 + ↑N * beta / 2)
+def CBetaE.cbetaDensity : {N : ℕ} → (beta : ℝ) → 0 < beta → (Fin N → Angle) → ℝ :=
+fun {N} beta _hb theta =>
+  cbetaNormalization N beta * ∏ i, ∏ j, if i < j then ‖unitPoint (theta i) - unitPoint (theta j)‖ ^ beta else 1
+def CBetaE.characteristicPolynomial : {N : ℕ} → (Fin N → Angle) → Angle → ℂ :=
+fun {N} theta t => ∏ j, (1 - star (unitPoint t) * unitPoint (theta j))
+def CBetaE.partitionFunction : {N : ℕ} → (Fin N → Angle) → ℕ → ℝ :=
+fun {N} theta q => ∫ (t : Angle), ‖characteristicPolynomial theta t‖ ^ (2 * q) ∂angleMeasure
+def CBetaE.cbetaMoment : ℕ → ℕ → ℕ → (beta : ℝ) → 0 < beta → ℝ :=
+fun N k q beta hb =>
+  ∫ (theta : Fin N → Angle), cbetaDensity beta hb theta * partitionFunction theta q ^ k ∂torusMeasure N
+def CBetaE.mixedMoment : {N : ℕ} → {k : ℕ} → ℕ → (beta : ℝ) → 0 < beta → (Fin k → Angle) → ℝ :=
+fun {N k} q beta hb t =>
+  ∫ (theta : Fin N → Angle),
+    cbetaDensity beta hb theta * ∏ j, ‖characteristicPolynomial theta (t j)‖ ^ (2 * q) ∂torusMeasure N
+def CBetaE.jackMomentIntegrand : ℕ → (k : ℕ) → ℕ → (beta : ℝ) → 0 < beta → (Fin k → Angle) → ℂ :=
+fun N k q beta hb t =>
+  jackEvaluation (2 / beta) ⋯ (rectangularSignature N (k * q)) (repeatedPoints q t) / ∏ j, unitPoint (t j) ^ (N * q)
+def CBetaE.repeatedPoints : {k : ℕ} → (q : ℕ) → (Fin k → Angle) → Fin (2 * (k * q)) → ℂ :=
+fun {k} q t r => unitPoint (t ((blockIndexEquiv k q).symm r).1)
+def CBetaE.JPattern : ℕ → ℕ → ℕ → Type :=
+fun N k q => { a // JConstraints a }
+def CBetaE.IPattern : ℕ → ℕ → ℕ → Type :=
+fun N k q => { a // IConstraints a }
+def CBetaE.Signature : ℕ → Type :=
+fun n => { lam // Antitone lam }
+structure CBetaE.FixedTopPattern {n : ℕ} (top : Signature n) : Type
+number of parameters: 2
+parents:
+  CBetaE.FixedTopPattern.toGTPattern : GTPattern n
+fields:
+  CBetaE.GTPattern.row : Triangle n
+  CBetaE.GTPattern.interlaces : ∀ (r : ℕ) (hr : r < n), CBetaE.Interlaces (self.row r ⋯) (self.row (r + 1) hr)
+  CBetaE.FixedTopPattern.top_eq : self.row n ⋯ = ↑top
+constructor:
+  CBetaE.FixedTopPattern.mk {n : ℕ} {top : Signature n} (toGTPattern : GTPattern n)
+    (top_eq : toGTPattern.row n ⋯ = ↑top) : FixedTopPattern top
+field notation resolution order:
+  CBetaE.FixedTopPattern, CBetaE.GTPattern
+def CBetaE.Continuous.branchingDensity : {n : ℕ} → (delta : ℝ) → 0 < delta → (Fin n → ℝ) → (Fin (n + 1) → ℝ) → ℝ≥0∞ :=
+fun {n} delta _hd y z =>
+  (((ENNReal.ofReal (Real.Gamma delta) ^ n)⁻¹ * ∏ i, ∏ j, ENNReal.ofReal |z i - y j| ^ (delta - 1)) *
+      ∏ i, ∏ j, if i < j then ENNReal.ofReal (z i - z j) ^ (1 - delta) else 1) *
+    ∏ i, ∏ j, if i < j then ENNReal.ofReal (y i - y j) ^ (1 - delta) else 1
+def CBetaE.Continuous.arrayDensity : (k q : ℕ) → (delta : ℝ) → 0 < delta → (FreeIndex k q → ℝ) → ℝ≥0∞ :=
+fun k q delta hd x =>
+  (∏ r, branchingDensity delta hd (leftRow (restore x) ↑r ⋯) (leftRow (restore x) (↑r + 1) ⋯)) *
+    ∏ r,
+      branchingDensity delta hd (rightRow (restore x) (↑r + 1) ⋯) (Continuous.edgeExtension (rightRow (restore x) ↑r ⋯))
+def CBetaE.Continuous.leadingCoefficient : ℕ → ℕ → (beta : ℝ) → 0 < beta → ℝ≥0∞ :=
+fun k q beta hb => ∫⁻ (x : FreeIndex k q → ℝ) in region k q, arrayDensity k q (2 / beta) ⋯ x
+def CBetaE.Continuous.admissible : ℕ → ℕ → Set ℝ :=
+fun k q => {beta | ∃ (hb : 0 < beta), leadingCoefficient k q beta hb < ∞}
+def CBetaE.Continuous.region : (k q : ℕ) → Set (FreeIndex k q → ℝ) :=
+fun k q =>
+  {x |
+    (∀ (p : SquareIndex (k * q)), 0 ≤ restore x p ∧ restore x p ≤ 1) ∧
+      (∀ (r : ℕ) (hr : r < k * q), Continuous.Interlaces (leftRow (restore x) r ⋯) (leftRow (restore x) (r + 1) hr)) ∧
+        ∀ (r : ℕ) (hr : r < k * q), Continuous.Interlaces (rightRow (restore x) r ⋯) (rightRow (restore x) (r + 1) hr)}
+def CBetaE.Continuous.restore : {k q : ℕ} → (FreeIndex k q → ℝ) → SquareIndex (k * q) → ℝ :=
+fun {k q} x p => if hp : IsPivot k q p then ↑(diagonalSize p) / 2 - ∑ z, x ⟨↑z, ⋯⟩ else x ⟨p, hp⟩
+def CBetaE.Continuous.balancedMiddleRow : {q : ℕ} → 0 < q → (Fin (2 * q - 1) → ℝ) → Fin (2 * q) → ℝ :=
+fun {q} hq t i => if hi : ↑i = 0 then ↑q - ∑ j, t j else t ⟨↑i - 1, ⋯⟩
+instIsProbabilityMeasureAngleAngleMeasure
+instIsProbabilityMeasureForallFinAngleTorusMeasure 0
+instFintypeJPattern 1 1 1
+instFintypeIPattern 1 1 1
+@fourier_coe_apply : ∀ {T : ℝ} {n : ℤ} {x : ℝ}, (fourier n) ↑x = Complex.exp (2 * ↑Real.pi * Complex.I * ↑n * ↑x / ↑T)
+@AddCircle.integral_haarAddCircle : ∀ {T : ℝ} [hT : Fact (0 < T)] {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {f : AddCircle T → E},
+  ∫ (t : AddCircle T), f t ∂AddCircle.haarAddCircle = T⁻¹ • ∫ (t : AddCircle T), f t
+AddCircle.intervalIntegral_preimage : ∀ (T : ℝ) [hT : Fact (0 < T)] {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] (t : ℝ) (f : AddCircle T → E), ∫ (a : ℝ) in t..t + T, f ↑a = ∫ (b : AddCircle T), f b
+Real.GammaSeq_tendsto_Gamma : ∀ (s : ℝ), Tendsto s.GammaSeq atTop (𝓝 (Real.Gamma s))
+@integral_withDensity_eq_integral_toReal_smul : ∀ {X : Type u_1} {E : Type u_2} [inst : MeasurableSpace X]
+  {μ : Measure X} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℝ E] {f : X → ℝ≥0∞},
+  Measurable f →
+    (∀ᵐ (x : X) ∂μ, f x < ∞) → ∀ (g : X → E), ∫ (x : X), g x ∂μ.withDensity f = ∫ (x : X), (f x).toReal • g x ∂μ

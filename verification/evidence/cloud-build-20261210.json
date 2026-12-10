@@ -1,0 +1,139 @@
+{
+  "source_commit": "91ff68ada08f2a7b4f44dc7539708483fd2cf895",
+  "date": "2026-12-10",
+  "started_utc": "2026-12-10T12:39:45.529575+00:00",
+  "completed_utc": "2026-12-10T12:51:07.132854+00:00",
+  "lean": "leanprover/lean4:v4.36.0-rc1",
+  "lean_compiler_commit": "c9afcddf514a6772bd4d649f7cfc04eff0b9f15e",
+  "environment": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "architecture": "x86_64",
+    "python": "3.12.14",
+    "cpu_affinity": [
+      0,
+      1,
+      2
+    ],
+    "lean_num_threads": 3,
+    "fresh_project_build_directory": true,
+    "public_cache_directory_isolated": true
+  },
+  "dependency_revisions": [
+    {
+      "name": "mathlib",
+      "rev": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "url": "https://github.com/leanprover-community/mathlib4.git"
+    },
+    {
+      "name": "plausible",
+      "rev": "c2d7840c65673533e15b499f25beecdc6227f7d8",
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "9d39f9bb0c30aa2f6200808805ff16e6ce950890",
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "importGraph",
+      "rev": "b3cc36c295aa5e3e3c0197b09a6556298e710447",
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "17137fad38a2cc782ff00b323a13c3a991d085ab",
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "aesop",
+      "rev": "cbdde3aa2665915fb286c48bcd4cdf885c629511",
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "Qq",
+      "rev": "6d26f8bb4b2bb78f929ad160feac508866821316",
+      "url": "https://github.com/leanprover-community/quote4"
+    },
+    {
+      "name": "batteries",
+      "rev": "4453b52d2468f4c346a8711d728c0742e7483c9b",
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "rev": "34d2efffcb6dc8d5f3537cf6a7f88bfaa999ec49",
+      "url": "https://github.com/leanprover/lean4-cli"
+    }
+  ],
+  "own_lean_artifacts_before_build": 0,
+  "production_olean_count": 379,
+  "exact_type_axiom_reports": 76,
+  "project_build_jobs": 7140,
+  "project_build_warnings": 0,
+  "freshly_built_production_modules": 379,
+  "commands": [
+    {
+      "label": "toolchain",
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit_status": 0,
+      "duration_seconds": 0.115,
+      "log_sha256": "4285543e294225208d6c2e8f8228c7d7db5baba0e1e22a2293b2c837052c4053"
+    },
+    {
+      "label": "cache-get",
+      "command": [
+        "lake",
+        "exe",
+        "cache",
+        "get"
+      ],
+      "exit_status": 0,
+      "duration_seconds": 182.548,
+      "log_sha256": "6ed19bb31fd1b41cfd12638902b426494f3e34f341061c998f48af60208b14c7"
+    },
+    {
+      "label": "project-build",
+      "command": [
+        "lake",
+        "build"
+      ],
+      "exit_status": 0,
+      "duration_seconds": 451.832,
+      "log_sha256": "bca3b350728ac8224a57b573f42f276583eff52ce719a10a4eee0e8d4c753455"
+    },
+    {
+      "label": "lightweight-check",
+      "command": [
+        "python3",
+        "-B",
+        "verification/check.py"
+      ],
+      "exit_status": 0,
+      "duration_seconds": 12.93,
+      "log_sha256": "c01fc28685da61d51c26782f2a96ff37cf4aea4d49a2d2772ee8c7588fd27a58"
+    },
+    {
+      "label": "verify-script",
+      "command": [
+        "bash",
+        "scripts/verify.sh"
+      ],
+      "exit_status": 0,
+      "duration_seconds": 34.012,
+      "log_sha256": "eccc4bb9f6924380e0aa2eb7f9c6e49ac3a8fe791b8d8b0a6e854b2cd29ab099"
+    }
+  ],
+  "evidence": {
+    "cloud-build-20261210.txt": "4108f401fbd158884493b654c17d17736f818c428cf75185de74a1070044ba3e",
+    "cloud-axioms-20261210.txt": "97ddef7dce132e7a2a6d18c8a20c9d678939cbb499cd3c0f605605203295fa94"
+  },
+  "evidence_scope": "Complete project-build, lightweight-check and verify-script console output, plus the complete 76-report exact-type axiom log. The dependency-cache transfer log is retained separately; its command exit status and SHA-256 are recorded here.",
+  "limitations": [
+    "Compilation and exact-type/axiom consumption do not establish agreement with the paper.",
+    "Comparator and independent kernel/export replay were not rerun; the separately identified historical outcomes retain their original scope.",
+    "The tested commit is the source commit. Later changes are confined to documentation, evidence and inventory hashes."
+  ]
+}
